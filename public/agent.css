@@ -1,0 +1,18 @@
+/* General-agent additions to the companion panel (additive; companion.css is unchanged). */
+.pill.unv{background:#e5b84a30;color:var(--amber)}
+.rk{font-style:normal;font-size:10px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:99px;background:#ffffff12;color:var(--mute);text-transform:uppercase}
+.rk.r-write{background:#3ddc8420;color:var(--g)}.rk.r-external,.rk.r-exec,.rk.r-destructive{background:#e5b84a28;color:var(--amber)}
+.rk.r-destructive{background:#ff6b6b25;color:var(--red)}
+.vb.unv{background:#e5b84a25;color:var(--amber)}
+.checkpoint{border:1px solid var(--amber);border-radius:10px;padding:10px 12px;margin:8px 0;background:#e5b84a12}
+.checkpoint b{color:var(--amber)}
+.ev{padding:6px 0;border-top:1px solid #ffffff10;font-size:12px}.ev:first-of-type{border-top:0}
+.ev .h{color:var(--g);font-weight:700}.ev .w{color:var(--amber)}.ev .m{color:var(--mute);word-break:break-all}
+.plannote{font-size:11px;color:var(--mute);margin:-4px 0 8px}
+/* Milestone 5: task experience */
+.goal{border-left:3px solid var(--g);background:var(--panel2);border-radius:6px;padding:8px 10px;margin:4px 0 8px;font-size:13px;word-break:break-word}
+.goal .gl{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);font-weight:700;margin-bottom:2px}
+.outcome{border-radius:8px;padding:8px 10px;margin:4px 0 8px;font-size:12.5px;font-weight:600}
+.outcome.ok{background:#3ddc8420;color:var(--g)}.outcome.bad{background:#ff6b6b20;color:var(--red)}.outcome.unv{background:#e5b84a25;color:var(--amber)}
+.rk.s-running{background:#3ddc8420;color:var(--g)}.rk.s-done{background:#3ddc8420;color:var(--g)}.rk.s-failed{background:#ff6b6b25;color:var(--red)}.rk.s-blocked{background:#ff6b6b15;color:var(--mute)}
+.dot.blocked{border-style:dashed;color:var(--mute)}

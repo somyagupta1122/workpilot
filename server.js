@@ -8,6 +8,10 @@ const app = express();
 app.use(express.json({ limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+const sales = require('./sales'); // local CRM/inbox demo (additive)
+app.use('/demo', sales.demo);
+app.use('/api/sales', sales.api);
+
 const OUT_DIR = path.join(__dirname, 'output');
 const MAX_SOURCES = 4;
 const runs = new Map();
@@ -141,4 +145,9 @@ if (require.main === module) {
   const port = process.env.PORT || 3000;
   app.listen(port, '127.0.0.1', () => console.log(`WorkPilot running at http://localhost:${port}`));
 }
+// General-purpose agent: task engine + tool registry + permissions. The research and sales workflows above are registered as tools.
+const { createAgent, createRouter } = require('./agent');
+const agent = createAgent({ researchExecute: execute, sales, dataDir: OUT_DIR, allowLocalNetwork: process.env.WORKPILOT_ALLOW_LOCAL === '1' });
+app.use('/api/agent', createRouter(agent));
 module.exports = app;
+module.exports.agent = agent;

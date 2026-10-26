@@ -1,0 +1,25 @@
+{
+  "id": "86fc03f4-1f20-4dbb-a4a6-1d014f92074b",
+  "kind": "agent",
+  "task": "book me a flight to Paris",
+  "status": "unsupported",
+  "verdict": null,
+  "planner": {
+    "name": "rule-based-v1",
+    "kind": "rule-based",
+    "note": "Deterministic pattern-matching planner. Not an LLM; it does not reason about unfamiliar requests."
+  },
+  "needsApproval": false,
+  "plan": [],
+  "steps": {},
+  "sources": [],
+  "verification": null,
+  "evidence": [],
+  "pending": null,
+  "error": "No implemented tool matches this request. I will not pretend otherwise. Implemented tools: fs.list, fs.read, fs.stat, fs.mkdir, fs.edit, fs.write, fs.move, fs.delete, sheet.write_csv, sheet.summarize_csv, doc.write_markdown, web.fetch_text, web.screenshot, browser.run, dev.run, research.wikipedia, sales.email_demo.",
+  "log": [
+    "2026-10-26T14:15:54.648Z Unsupported request: No implemented tool matches this request. I will not pretend otherwise. Implemented tools: fs.list, fs.read, fs.stat, fs.mkdir, fs.edit, fs.write, fs.move, fs.delete, sheet.write_csv, sheet.summarize_csv, doc.write_markdown, web.fetch_text, web.screenshot, browser.run, dev.run, research.wikipedia, sales.email_demo."
+  ],
+  "created": "2026-10-26T14:15:54.648Z",
+  "finished": null
+}

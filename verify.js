@@ -45,4 +45,4 @@ function verifyCsv(path) {
   return { passed: checks.length > 0 && checks.every(c => c.pass), checks };
 }
 
-module.exports = { verifyCsv, HEADERS };
+module.exports = { verifyCsv, HEADERS, parseCsv };

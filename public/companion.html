@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkPilot Teammate</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="/companion.css">
+<link rel="stylesheet" href="/agent.css">
+</head><body>
+<header>
+  <div class="logo"></div>
+  <div class="ttl"><b>WorkPilot</b><span>AI teammate</span></div>
+  <span id="pill" class="pill idle">Idle</span>
+</header>
+<div class="notice">Rule-based planner, <b>no LLM</b> (optional OpenAI-compatible hook). Tools act only in your granted folder; risky steps pause for approval; results are re-checked independently.</div>
+<section id="feed" aria-live="polite">
+  <div class="msg bot">Hi, I'm your WorkPilot teammate. Describe a goal; I match it to my implemented tools (files, spreadsheets, documents, web pages, screenshots, Wikipedia research, allow-listed Node commands, a local demo inbox), show the plan, pause for approval on risky steps, and verify results from evidence. Try: <code>create notes.txt with "hello"</code>, <code>research solar energy and write a markdown report</code>, or <code>list files</code>. If I can't do something, I'll say so.</div>
+</section>
+<footer>
+  <form id="form" autocomplete="off">
+    <select id="mode" aria-label="Mode">
+      <option value="agent" selected>General task</option>
+      <option value="research">Wikipedia research (classic)</option>
+      <option value="c1">Sales demo: email Ava Chen</option>
+      <option value="c2">Sales demo: email Ben Ortiz</option>
+      <option value="c2:drop">Sales demo: simulate FAILED send</option>
+    </select>
+    <input id="task" maxlength="200" placeholder="Tell WorkPilot your goal&hellip; e.g. create notes.txt with &quot;hello&quot;" aria-label="Task for WorkPilot">
+    <button id="go" class="primary" type="submit">Plan</button>
+  </form>
+</footer>
+<script src="/taskview.js"></script>
+<script src="/companion.js"></script>
+</body></html>

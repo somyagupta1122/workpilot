@@ -1,0 +1,41 @@
+:root{--bg:#0b0d0c;--panel:#121514;--panel2:#171b19;--line:#232825;--text:#e7ebe8;--mute:#8a938e;--g:#3ddc84;--gd:#1f6b43;--red:#ff6b6b;--amber:#e5b84a}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13.5px/1.5 "Segoe UI",Inter,system-ui,sans-serif;border-left:1px solid var(--line)}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{width:26px;height:26px;border-radius:8px;background:var(--g);box-shadow:0 0 18px #3ddc8455;flex:none}
+.ttl{display:flex;flex-direction:column;line-height:1.15}.ttl b{font-size:14px}.ttl span{color:var(--mute);font-size:11px}
+.pill{margin-left:auto;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.idle{background:#ffffff12;color:var(--mute)}.pill.wait{background:#e5b84a20;color:var(--amber)}
+.pill.run{background:#3ddc8420;color:var(--g)}.pill.ok{background:#3ddc8430;color:var(--g)}.pill.bad{background:#ff6b6b20;color:var(--red)}
+.notice{padding:8px 14px;font-size:11.5px;color:var(--mute);background:#0f1211;border-bottom:1px solid var(--line)}.notice b{color:var(--text)}
+#feed{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:92%;padding:9px 12px;border-radius:12px;word-break:break-word}
+.msg.bot{background:var(--panel2);border:1px solid var(--line);align-self:flex-start}
+.msg.user{background:#1f6b43;color:#eafff2;align-self:flex-end}
+.msg.error{background:#2a1517;border:1px solid #5a2a2e;color:#ffb3b3;align-self:flex-start}
+code{background:#0a0c0b;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card h3{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--mute);font-weight:600}
+.step{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:10px;margin-top:2px}
+.dot.running{border-color:var(--g);border-top-color:transparent;animation:s 1s linear infinite}
+.dot.done{background:var(--g);border-color:var(--g);color:#06140c}.dot.failed{background:var(--red);border-color:var(--red);color:#200}
+@keyframes s{to{transform:rotate(360deg)}}
+.st b{display:block;font-size:13px}.st span{color:var(--mute);font-size:11.5px;word-break:break-word}
+.actions{display:flex;gap:8px;margin-top:10px}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:12.5px;font-family:inherit}
+button.primary{background:var(--g);color:#06140c;border-color:var(--g)}button:disabled{opacity:.4;cursor:not-allowed}
+button:hover:not(:disabled){filter:brightness(1.12)}
+.src{padding:8px 0;border-bottom:1px solid var(--line)}.src:last-child{border:0}.src b{font-size:13px}
+.src p{margin:2px 0;color:var(--mute);font-size:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+a{color:var(--g);text-decoration:none;font-size:12px;word-break:break-all}a:hover{text-decoration:underline}
+.chk{display:flex;gap:8px;padding:4px 0;font-size:12px}.ok{color:var(--g)}.no{color:var(--red)}.chk span.d{color:var(--mute)}
+.vb{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;margin-bottom:6px}
+.vb.pass{background:#3ddc8420;color:var(--g)}.vb.fail{background:#ff6b6b20;color:var(--red)}
+pre{margin:0;background:#0a0c0b;border:1px solid var(--line);border-radius:8px;padding:8px;max-height:140px;overflow:auto;font-size:11px;color:var(--mute);white-space:pre-wrap;word-break:break-word}
+footer{padding:12px 14px;border-top:1px solid var(--line);background:var(--panel)}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font-size:13.5px;outline:none;font-family:inherit}
+input:focus{border-color:var(--gd)}input::placeholder{color:var(--mute)}
+
+#mode{flex:1 0 100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:8px 10px;font-size:13px}form{flex-wrap:wrap}

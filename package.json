@@ -5,7 +5,18 @@
   "main": "index.js",
   "scripts": {
     "test": "node test.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "desktop": "electron electron/main.js",
+    "test:sales": "node test-sales.js",
+    "test:agent": "node test-agent.js",
+    "test:browser": "node test-browser.js",
+    "test:desktop": "node test-desktop.js",
+    "test:files": "node test-files.js",
+    "test:data": "node test-data.js",
+    "test:taskview": "node test-taskview.js",
+    "test:llm": "node test-llm.js",
+    "test:planning": "node test-planning.js",
+    "test:orchestration": "node test-orchestration.js"
   },
   "keywords": [],
   "author": "",
