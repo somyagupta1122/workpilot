@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkPilot</title>
+<style>
+:root{--bg:#0b0d0c;--panel:#121514;--panel2:#171b19;--line:#232825;--text:#e7ebe8;--mute:#8a938e;--g:#3ddc84;--gd:#1f6b43;--red:#ff6b6b;--amber:#e5b84a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:18px 32px;border-bottom:1px solid var(--line)}
+.logo{width:22px;height:22px;border-radius:6px;background:var(--g);box-shadow:0 0 18px #3ddc8455}
+h1{font-size:16px;margin:0;letter-spacing:.3px}.tag{color:var(--mute);font-size:12px;margin-left:auto}
+main{max-width:1120px;margin:0 auto;padding:28px 32px;display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h2{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mute);font-weight:600}
+.row{display:flex;gap:10px}
+input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:11px 14px;font-size:14px;outline:none}
+input:focus{border-color:var(--gd)}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:10px 18px;cursor:pointer;font-weight:600;font-size:13px}
+button.primary{background:var(--g);color:#06140c;border-color:var(--g)}button:disabled{opacity:.4;cursor:not-allowed}
+button:hover:not(:disabled){filter:brightness(1.12)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;margin-top:2px}
+.dot.running{border-color:var(--g);border-top-color:transparent;animation:s 1s linear infinite}
+.dot.done{background:var(--g);border-color:var(--g);color:#06140c}.dot.failed{background:var(--red);border-color:var(--red);color:#200}
+@keyframes s{to{transform:rotate(360deg)}}
+.st b{display:block}.st span{color:var(--mute);font-size:12px;word-break:break-all}
+.src{padding:12px 0;border-bottom:1px solid var(--line)}.src:last-child{border:0}
+.src a{color:var(--g);text-decoration:none;font-size:12px;word-break:break-all}.src p{margin:4px 0;color:var(--mute);font-size:13px}
+.chk{display:flex;gap:10px;padding:7px 0;align-items:flex-start}.ok{color:var(--g)}.no{color:var(--red)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.b-pass{background:#3ddc8420;color:var(--g)}.b-fail{background:#ff6b6b20;color:var(--red)}.b-wait{background:#e5b84a20;color:var(--amber)}
+.empty{color:var(--mute);font-size:13px}.err{color:var(--red);margin-top:10px}
+pre{background:#0a0c0b;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:150px;overflow:auto;font-size:11px;color:var(--mute);margin:0}
+a.dl{color:var(--g);font-size:13px}
+</style></head><body>
+<header><div class="logo"></div><h1>WorkPilot</h1><span class="tag">accountable AI teammate · real browser · verified output</span></header>
+<main>
+  <div class="card"><h2>Research task</h2>
+    <div class="row"><input id="task" placeholder="e.g. history of solar panels" maxlength="200"><button class="primary" id="go">Create plan</button></div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="card" id="planCard" hidden><h2>Plan — needs your approval</h2>
+    <div id="plan"></div>
+    <div class="row" style="margin-top:14px"><button class="primary" id="approve">Approve &amp; run</button><button id="cancel">Cancel</button><span id="status" style="margin-left:auto"></span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Progress</h2><div id="steps" class="empty">No run yet.</div></div>
+    <div class="card"><h2>Verification</h2><div id="verify" class="empty">Runs automatically after the CSV is written.</div></div>
+  </div>
+  <div class="card"><h2>Source evidence</h2><div id="sources" class="empty">Sources appear as pages are read.</div></div>
+  <div class="card"><h2>Activity log</h2><pre id="log">—</pre></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let run=null,timer=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(url,method='GET',body){const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
+$('go').onclick=async()=>{$('err').textContent='';clearInterval(timer);try{run=await api('/api/plan','POST',{task:$('task').value});render()}catch(e){$('err').textContent=e.message}};
+$('task').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('approve').onclick=async()=>{try{run=await api(`/api/run/${run.id}/approve`,'POST');render();timer=setInterval(poll,800)}catch(e){$('err').textContent=e.message}};
+$('cancel').onclick=async()=>{if(run){run=await api(`/api/run/${run.id}/cancel`,'POST');render()}};
+async function poll(){run=await api(`/api/run/${run.id}`);render();if(!['running'].includes(run.status))clearInterval(timer)}
+function render(){
+ $('planCard').hidden=false;
+ const s=run.status,cls=s==='completed'?'b-pass':(s==='failed'||s==='cancelled')?'b-fail':'b-wait';
+ $('status').innerHTML=`<span class="badge ${cls}">${s.replace('_',' ')}</span>`;
+ $('approve').disabled=s!=='awaiting_approval';$('cancel').disabled=!['awaiting_approval','running'].includes(s);
+ $('plan').innerHTML=run.plan.map(p=>{const st=run.steps[p.id];const state=st?st.state:'';
+  return `<div class="step"><div class="dot ${state}">${state==='done'?'✓':state==='failed'?'!':''}</div><div class="st"><b>${p.id}. ${esc(p.title)}</b><span>${esc(st&&st.note?st.note:p.detail)}</span></div></div>`}).join('');
+ $('steps').className='';$('steps').innerHTML=Object.keys(run.steps).length?run.plan.map(p=>{const st=run.steps[p.id];return `<div class="step"><div class="dot ${st?st.state:''}">${st&&st.state==='done'?'✓':st&&st.state==='failed'?'!':''}</div><div class="st"><b>${esc(p.title)}</b><span>${st?esc(st.state+(st.note?' — '+st.note:'')):'pending'}</span></div></div>`}).join(''):'<span class="empty">Waiting for approval…</span>';
+ $('sources').className='';$('sources').innerHTML=run.sources.length?run.sources.map(x=>`<div class="src"><b>${esc(x.title)}</b><p>${esc(x.summary)}</p><a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(x.source_url)}</a></div>`).join(''):'<span class="empty">No sources yet.</span>';
+ if(run.verification){const v=run.verification;$('verify').className='';
+  $('verify').innerHTML=`<span class="badge ${v.passed?'b-pass':'b-fail'}">${v.passed?'VERIFIED — all checks passed':'VERIFICATION FAILED'}</span>`+v.checks.map(c=>`<div class="chk"><span class="${c.pass?'ok':'no'}">${c.pass?'✓':'✗'}</span><div><b>${esc(c.name)}</b><br><span class="empty">${esc(c.detail)}</span></div></div>`).join('')+(v.passed?`<a class="dl" href="/api/report.csv">⬇ Download report.csv</a>`:'');
+ }else{$('verify').className='empty';$('verify').textContent=s==='failed'?'Not reached — run failed before verification.':'Runs automatically after the CSV is written.'}
+ if(run.error)$('err').textContent=run.error;else if(s!=='failed')$('err').textContent='';
+ $('log').textContent=run.log.join('\n')||'—';
+}
+</script></body></html>
